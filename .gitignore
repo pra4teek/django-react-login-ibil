@@ -1,0 +1,13 @@
+myvirtualvenv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+loginpage/loginpage/settings.py
+
+
+loginpage/media/
+
+
+frontend/node_modules/
+frontend/dist/

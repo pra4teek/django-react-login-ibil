@@ -1,0 +1,38 @@
+import { useState } from "react";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Welcome from "./pages/Welcome";
+import "./App.css";
+
+export default function App() {
+  const [showRegister,setShowRegister]=useState(false)
+  const [user,setUser]=useState(null)
+  const [notice,setNotice]=useState("")
+
+  if (user){
+    return <Welcome user={user}/>
+  }
+
+  if (showRegister){
+    return(
+      <Register
+        onSwitch={()=>setShowRegister(false)}
+        onSuccess={()=>{
+          setNotice("Account created successfully!")
+          setShowRegister(false)
+        }}
+      />
+    );
+  }
+
+  return(
+    <Login
+      notice={notice}
+      onLogin={setUser}
+      onSwitch={() => {
+        setNotice("")
+        setShowRegister(true)
+      }}
+    />
+  );
+}
