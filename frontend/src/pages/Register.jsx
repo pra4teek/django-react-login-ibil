@@ -32,7 +32,8 @@ export default function Register({onSuccess,onSwitch }) {
 
     if (result.includes("Registered successfully")){
       onSuccess()
-    } else{
+    } 
+    else{
       setMessage(result)
     }
   };
@@ -62,7 +63,7 @@ export default function Register({onSuccess,onSwitch }) {
 
         <div className="field">
         <label for="confirm">Confirm password</label>
-        <input id="confirm" type="password" 
+        <input id="confirm" type="password" placeholder="Re-type Password"
           onChange={(e) => setConfirmPassword(e.target.value)} />
         </div>
 
