@@ -1,23 +1,26 @@
-from django.contrib.auth.models import User
 from rest_framework import serializers
-from .models import Profile
+from .models import Account
 
 class RegisterSerializer(serializers.ModelSerializer):
     password=serializers.CharField(write_only=True,min_length=3)
-    picture=serializers.ImageField(required=True)
-    dob=serializers.DateField()
 
     class Meta:
-        model=User
+        model=Account
         fields=['username','email','password','picture','dob']
 
     def create(self,validated_data):
-        picture=validated_data.pop('picture',None)
-        dob=validated_data.pop('dob')
-        user=User.objects.create_user(
-            username=validated_data['username'],
-            email=validated_data['email'],
-            password=validated_data['password']
+        password=validated_data.pop('password')
+        account=Account(
+            username=validated_data["username"],
+            email=validated_data["email"],
+            picture=validated_data["picture"],
+            dob=validated_data["dob"],
         )
-        Profile.objects.create(user=user,picture=picture,dob=dob)
-        return user
+        account.set_password(password)
+        account.save()
+        return account
+
+class LoginSerializer(serializers.Serializer):
+    username=serializers.CharField()
+    password=serializers.CharField(write_only=True)
+

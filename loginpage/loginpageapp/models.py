@@ -1,8 +1,16 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.contrib.auth.hashers import make_password,check_password
 
-class Profile(models.Model):
-    user=models.OneToOneField(User,on_delete=models.CASCADE)
-    picture=models.ImageField(upload_to="profiles/",blank=False,null=False)
+class Account(models.Model):
+    username=models.CharField(max_length=100,unique=True)
+    email=models.EmailField()
+    password=models.CharField(max_length=130)
+    picture=models.ImageField(upload_to="profiles/")
     dob=models.DateField()
-# Create your models here.
+    created_at=models.DateField(auto_now_add=True)
+
+    def set_password(self,raw_password):
+        self.password=make_password(raw_password)
+
+    def check_password(self,raw_password):
+        return check_password(raw_password,self.password)

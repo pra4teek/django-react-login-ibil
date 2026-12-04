@@ -6,6 +6,8 @@ export default function Login({onLogin,onSwitch,notice}) {
   const [password,setPassword]=useState("")
   const [message,setMessage]=useState("")
 
+  
+
   const login=async()=>{
     if (!username||!password){
       setMessage("Enter a username and password")
@@ -13,6 +15,11 @@ export default function Login({onLogin,onSwitch,notice}) {
     }
 
     const result=await send("/login/",{username,password});
+    
+    const data=JSON.parse(result)
+    localStorage.setItem("access",data.access)
+    localStorage.setItem("refresh",data.refresh)
+    onLogin(data)
 
     if (result.includes("Logged In")){
       onLogin(JSON.parse(result))
@@ -24,6 +31,8 @@ export default function Login({onLogin,onSwitch,notice}) {
       setMessage("Invalid credentials")
     }
   };
+
+  
 
   return(
     <div className="page">
