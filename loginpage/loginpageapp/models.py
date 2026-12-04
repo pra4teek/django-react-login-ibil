@@ -8,9 +8,12 @@ class Account(models.Model):
     picture=models.ImageField(upload_to="profiles/")
     dob=models.DateField()
     created_at=models.DateField(auto_now_add=True)
+    is_authenticated=True
 
-    def set_password(self,raw_password):
-        self.password=make_password(raw_password)
+    def set_password(self,orignal_password):
+        self.password=make_password(orignal_password)
 
-    def check_password(self,raw_password):
-        return check_password(raw_password,self.password)
+    def check_password(self,orignal_password):
+        return check_password(orignal_password,self.password)
+
+    

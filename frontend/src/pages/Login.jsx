@@ -16,13 +16,11 @@ export default function Login({onLogin,onSwitch,notice}) {
 
     const result=await send("/login/",{username,password});
     
-    const data=JSON.parse(result)
-    localStorage.setItem("access",data.access)
-    localStorage.setItem("refresh",data.refresh)
-    onLogin(data)
-
     if (result.includes("Logged In")){
-      onLogin(JSON.parse(result))
+      const data=JSON.parse(result);
+      localStorage.setItem("acess",data.access);
+      localStorage.setItem("refresh",data.refresh);
+      onLogin(data)
     } 
     else if (result.includes("Error while connecting")){
       setMessage("Cannot reach the server!")

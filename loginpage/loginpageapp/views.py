@@ -1,10 +1,12 @@
 from rest_framework import status
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .serializers import RegisterSerializer,LoginSerializer
 from .models import Account
 from rest_framework_simplejwt.tokens import RefreshToken
+
+
 class RegisterView(APIView):
     authentication_classes=[]
     permission_classes=[AllowAny]
@@ -46,17 +48,20 @@ class LoginView(APIView):
                     "access":str(refresh.access_token),
                     "refresh":str(refresh),
                 },status=status.HTTP_200_OK)
+            
             return Response({"message":"Invalid username or password"},
-                            status=status.HTTP_401_UNAUTHORIZED)
+                            status=status.HTTP_400_BAD_REQUEST)
         return Response({"message":"bad request","data":serializer.errors},
                         status=status.HTTP_400_BAD_REQUEST)
 
-class LogoutView(APIView):
-    authentication_classes=[]
-    permission_classes=[AllowAny]
-    def post(self,request):
-        request.session.flush()
-        return Response({"message":"Logged Out"})
-        
-    
+class ProfileView(APIView):
+    permission_classes=[IsAuthenticated]
 
+    def get(self,request):
+        account=request.user
+        return Response({
+            "username":account.username,
+            "email":account.email,
+            "picture":request.build_absolute_uri(account.picture.url),
+            "dob":str(account.dob),
+        })

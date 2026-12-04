@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import Account
+from django.contrib.auth.hashers import make_password
 
 class RegisterSerializer(serializers.ModelSerializer):
     password=serializers.CharField(write_only=True,min_length=3)
@@ -14,7 +15,7 @@ class RegisterSerializer(serializers.ModelSerializer):
             username=validated_data["username"],
             email=validated_data["email"],
             picture=validated_data["picture"],
-            dob=validated_data["dob"],
+            dob=validated_data["dob"]
         )
         account.set_password(password)
         account.save()

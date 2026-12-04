@@ -1,4 +1,4 @@
-export default function Welcome({user}) {
+export default function Welcome({user,onLogout}) {
   const[year,month,day]=user.dob.split('-');
   return(
     <div className="page">
@@ -15,8 +15,9 @@ export default function Welcome({user}) {
             marginBottom:"10px"
           }} 
         />}
-        <p style={{textAlign:"center"}}>Date Of Birth: {day}-{month}-{year}</p>
-        <p style={{textAlign:"center"}}>Email: {user.email}</p>
+        <p style={{textAlign:"center"}}><b>Date Of Birth: </b>{day}-{month}-{year}</p>
+        <p style={{textAlign:"center"}}><b>Email: </b>{user.email}</p>
+        <button onClick={onLogout}>Logout</button>
       </div>
     </div>
   );
