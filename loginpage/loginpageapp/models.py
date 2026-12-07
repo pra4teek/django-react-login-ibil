@@ -10,10 +10,10 @@ class Account(models.Model):
     created_at=models.DateField(auto_now_add=True)
     is_authenticated=True
 
-    def set_password(self,orignal_password):
-        self.password=make_password(orignal_password)
+    def set_password(self,original_password):
+        self.password=make_password(original_password)
 
-    def check_password(self,orignal_password):
-        return check_password(orignal_password,self.password)
+    def check_password(self,original_password):
+        return check_password(original_password,self.password)
 
     

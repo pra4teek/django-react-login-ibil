@@ -1,6 +1,5 @@
 from rest_framework import serializers
 from .models import Account
-from django.contrib.auth.hashers import make_password
 
 class RegisterSerializer(serializers.ModelSerializer):
     password=serializers.CharField(write_only=True,min_length=3)

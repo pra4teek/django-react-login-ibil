@@ -53,7 +53,7 @@ export default function Login({onLogin,onSwitch,notice}) {
           <button onClick={login}>Login</button>
         </div>
         <p className="switch-text">
-          New user?{" "}
+          New user: {" "}
             <span className="link" onClick={onSwitch}>Register</span>
         </p>
         <p>{message||notice}</p>

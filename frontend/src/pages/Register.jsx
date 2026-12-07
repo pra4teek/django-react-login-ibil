@@ -82,7 +82,7 @@ export default function Register({onSuccess,onSwitch }) {
         <button onClick={register}>Register</button>
 
         <p className="switch-text">
-          Already have an account?{" "}
+          Have an account?{" "}
         <span className="link" onClick={onSwitch}>Sign in</span>
         </p>
         <p>{message}</p>
