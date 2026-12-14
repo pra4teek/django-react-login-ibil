@@ -18,8 +18,7 @@ export default function Login({onLogin,onSwitch,notice}) {
     
     if (result.includes("Logged In")){
       const data=JSON.parse(result);
-      localStorage.setItem("acess",data.access);
-      localStorage.setItem("refresh",data.refresh);
+      localStorage.setItem("uid",data.uid);
       onLogin(data)
     } 
     else if (result.includes("Error while connecting")){
